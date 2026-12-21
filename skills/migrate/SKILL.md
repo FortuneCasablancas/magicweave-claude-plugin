@@ -79,7 +79,8 @@ call takes.
 - **Import into an environment of kind `production`** without the admin door
   _and_ a person saying so. The endpoint refuses it twice over; do not look for
   a third way.
-- **Write a client recipe for a platform with no v2 SDK.** Say "not yet" — a
+- **Write a client recipe for a platform with no v2 SDK.** Unity and Godot have
+  one (`get_doc` with `slug: "sdks"`). Unreal and Flutter do not: say "not yet". A
   plausible recipe for an engine with no SDK is worse than none, because
   somebody will try it.
 
@@ -174,6 +175,8 @@ shape — or a written reason it differs, and the studio agreeing to it.
 
 ## Phase 5 — Rewrite the client, against `@magicweave/sdk`.
 
+For a Unity or Godot game, use that engine's SDK instead (`get_doc` with `slug: "sdks"`); the mapping below holds, with the engine's names.
+
 The host edits the code; the tools answer what each old call becomes.
 Per-source recipe pages (`get_doc("migrate/from-firebase")` and the other
 `migrate/*` pages in `list_docs`) carry the detail; the mapping, in short:
@@ -206,7 +209,7 @@ Per-source recipe pages (`get_doc("migrate/from-firebase")` and the other
 
 **Stop:** the game builds, signs in against the development environment, and
 every write in it goes through one of the five paths above. **Never** invent a
-sixth. If the platform has no v2 SDK — Unity, Godot, Unreal today — stop here
+sixth. If the platform has no v2 SDK — Unreal and Flutter today; Unity and Godot have one, see the sdks page — stop here
 and say so; the documents from phase 4 are still correct and still useful.
 
 ## Phase 6 — Bring the players.
