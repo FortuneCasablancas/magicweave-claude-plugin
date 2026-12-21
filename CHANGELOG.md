@@ -4,6 +4,16 @@ All notable changes to the Magicweave plugin are documented here. Versions follo
 [semantic versioning](https://semver.org); the version lives in
 `.claude-plugin/plugin.json`.
 
+## 2.2.0 — unreleased (ships with the Magicweave SDKs 2.2 prod release)
+
+- `liveops` skill added: ask Djinn why a live game's economy is off, test a fix on your players,
+  read the changed files, then apply it to development.
+- Skills re-synced from mirage `packages/mcp/skills`: `build`, `migrate` and `start` now name the
+  Unity and Godot SDKs alongside TypeScript, can author gacha boxes (`write_box`), and link the
+  console at `https://mirage.magicweave.xyz`.
+- Release order: `build` calls `write_box` and reads the `sdks` and `sessions` docs pages, so
+  2.2.0 ships only after the prod MCP release that includes them.
+
 ## 2.1.0 — 2026-10-14
 
 - `start` skill added: turns a one-line game idea into a playable version first, then connects
