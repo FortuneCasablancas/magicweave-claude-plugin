@@ -30,6 +30,9 @@ tools:
   - write_item
   - write_listing
   - write_shop
+  - write_box
+  - write_ad_placement
+  - write_game
   - write_draft_document
   - lint_draft
   - simulate_economy
@@ -195,10 +198,11 @@ mistake comes back as a field name rather than a YAML error.
   (`economy/items/`), `write_shop` and `write_listing` (`economy/shops/`),
   `write_stat` (`progression/stats/`), `write_leaderboard`
   (`progression/leaderboards/`), `write_event_type` (`rules/event-types/`),
-  `write_rule` (`rules/rules/`) — one document per call.
+  `write_rule` (`rules/rules/`), `write_box` (`economy/boxes/`),
+  `write_ad_placement` (`ads/placements/`), `write_game`
+  (`progression/games/`) — one document per call.
   `write_draft_document` is the escape hatch and nothing more: use it only for
-  a kind with no typed writer (an ad placement, a game manifest),
-  passing `path` and the whole `content`. **Read first:**
+  a kind with no typed writer, passing `path` and the whole `content`. **Read first:**
   `concepts/events-and-rules`.
 - **Stop:** every currency, stat, event type, rule, board, item and listing the
   game needs exists in the draft. `list_draft_documents` to confirm;

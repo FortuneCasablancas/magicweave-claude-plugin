@@ -3,7 +3,6 @@
   "name": "magicweave",
   "owner": {
     "name": "Magicweave",
-    "email": "sahil@magicweave.xyz",
     "url": "https://www.magicweave.xyz"
   },
   "description": "The Magicweave plugin for Claude Code — start, build, edit, migrate and run live game backends.",

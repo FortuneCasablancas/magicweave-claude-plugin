@@ -28,6 +28,8 @@ tools:
   - write_listing
   - write_shop
   - write_rule
+  - write_ad_placement
+  - write_game
   - read_draft_document
   - write_draft_document
   - lint_draft
@@ -157,9 +159,9 @@ to smooth over.
    the **rules**: a balanced economy, with its own event types and payouts.
 2. The typed writers bring the **identifiers**, one document per call, from
    phase 3's draft: `write_currency`, `write_stat`, `write_event_type`,
-   `write_leaderboard`, `write_item`, `write_listing`, `write_shop`.
-   `write_draft_document` only for a kind with no typed tool (`ads/placements/`
-   today). Where the blueprint and the draft both write a path,
+   `write_leaderboard`, `write_item`, `write_listing`, `write_shop`,
+   `write_ad_placement`, `write_game`. `write_draft_document` only for a kind
+   with no typed tool. Where the blueprint and the draft both write a path,
    `read_draft_document` first and keep the game's own key — the shipped client
    already hard-codes that string, and a rename here is a second migration.
 3. `lint_draft` until it reports nothing.
@@ -214,6 +216,12 @@ and say so; the documents from phase 4 are still correct and still useful.
 
 ## Phase 6 — Bring the players.
 
+**Read this first.** Imported players are stored under the `import` provider. A
+sign-in from the game does not reach them today, so a player who signs in gets a
+new, empty player, not their imported one. Prefer the **claim-on-first-sign-in**
+fallback below (`migrate/from-localstorage`, "claim on first sign-in"), and import
+only when the person accepts that, for example to keep the data for later.
+
 Export from the old store, then `import_players` **dry run first** — without
 `confirm`, which changes nothing — then for real with `confirm: true`. Rows are keyed by `provider_subject` — **the game's own player id**, not
 a new one — which is also what makes a re-run find the same row. Balances are
@@ -256,8 +264,10 @@ explained and accepted.
 
 ## Phase 8 — Ship, and the gates after it.
 
-`publish_release` freezes the draft; `move_release` points the **development**
-environment at it. Then stop and write down, for the person who will do it:
+`publish_release` freezes the draft. The development environment serves the
+working draft live (`latest_draft`) and refuses `move_release`; to serve the
+release, `move_release` a `pinned_release` environment (make one with
+`create_environment` if there is none). Then stop and write down, for the person who will do it:
 
 1. Promote to testing, then production, one environment at a time, confirming
    each before the next — a person's click each time.

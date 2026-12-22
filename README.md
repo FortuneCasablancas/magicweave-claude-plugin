@@ -51,7 +51,7 @@ claude plugin validate .
   plugin.json                       # plugin manifest (plugin lives at repo root)
   marketplace.json                  # marketplace catalog (source: "./")
 .mcp.json                           # remote MCP server (OAuth on enable)
-skills/{start,build,edit,migrate,deploy,liveops}/   # synced from mirage packages/mcp/skills
+skills/{start,build,edit,migrate,deploy,liveops}/   # the same skills the Magicweave MCP server serves
 ```
 
 ## License

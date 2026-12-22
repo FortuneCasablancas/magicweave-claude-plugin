@@ -85,8 +85,8 @@ let best = 0;
 
 **Do not write a stand-in `mw` object, and do not write local rules, limits or
 rewards.** No daily cap, no "coins per run" table, no streak bonus, no price list.
-Every one of ten simulated agents that faked them got them wrong, and the wrong
-numbers then had to be found and pulled out of the game. A number the game shows is
+Agents that make these up get them wrong, and the wrong numbers then have to be
+found and pulled out of the game. A number the game shows is
 fine. A number the game decides is not.
 
 Does the person already have a game? Skip this phase and phase 3, and hand over to

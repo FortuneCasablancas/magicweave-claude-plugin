@@ -1,11 +1,10 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "magicweave",
-  "description": "Build and run game backends on Magicweave — currencies, stats, rules, leaderboards — from Claude Code, with skills to start a playable game, make it real, edit a live one, or migrate a launched one.",
+  "description": "Build and run game backends on Magicweave — currencies, stats, rules, leaderboards — from Claude Code, with skills to start a playable game, make it real, edit a live one, migrate a launched one, deploy it, or run it live.",
   "version": "2.2.0",
   "author": {
     "name": "Magicweave",
-    "email": "sahil@magicweave.xyz",
     "url": "https://www.magicweave.xyz"
   },
   "homepage": "https://www.magicweave.xyz",
