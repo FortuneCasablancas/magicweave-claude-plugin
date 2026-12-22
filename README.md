@@ -5,7 +5,7 @@ rules, leaderboards, and the rest of a game's economy — from Claude Code.
 
 This repository is both a **plugin marketplace** and the **Magicweave plugin** it distributes
 (the plugin lives at the repo root, so the repo is directly installable as a plugin too).
-The plugin bundles the live Magicweave MCP server (`https://mcp.magicweave.xyz/mcp`) and five
+The plugin bundles the live Magicweave MCP server (`https://mcp.magicweave.xyz/mcp`) and six
 skills that walk Claude through the work as checklists.
 
 ## Install
@@ -27,6 +27,7 @@ creates the project and environment through the server's `create_project_setup` 
 - **`/magicweave:migrate`** — Bring a launched game onto Magicweave — inventory its existing backend, map it onto the document tree, and carry its players across.
 - **`/magicweave:deploy`** — Put a studio's web game live on their own hosting account and connect it to Magicweave — client key in the host, the live address on the environment's web addresses, optional PostHog, a smoke test.
   Hosting stays on your own Vercel, Cloudflare, GitHub Pages, AWS or Google Cloud account; the skill uses their CLIs and asks before anything touches production or DNS.
+- **`/magicweave:liveops`** — Ask Magicweave's Djinn why a live game's economy is off, have it test a fix on your players, read the changed files, then apply the fix to development.
 
 Try it:
 
@@ -50,7 +51,7 @@ claude plugin validate .
   plugin.json                       # plugin manifest (plugin lives at repo root)
   marketplace.json                  # marketplace catalog (source: "./")
 .mcp.json                           # remote MCP server (OAuth on enable)
-skills/{start,build,edit,migrate,deploy}/   # synced from mirage packages/mcp/skills
+skills/{start,build,edit,migrate,deploy,liveops}/   # the same skills the Magicweave MCP server serves
 ```
 
 ## License

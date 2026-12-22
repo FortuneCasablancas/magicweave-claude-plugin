@@ -28,6 +28,9 @@ tools:
   - write_listing
   - write_shop
   - write_rule
+  - write_ad_placement
+  - write_game
+  - create_environment
   - read_draft_document
   - write_draft_document
   - lint_draft
@@ -79,7 +82,8 @@ call takes.
 - **Import into an environment of kind `production`** without the admin door
   _and_ a person saying so. The endpoint refuses it twice over; do not look for
   a third way.
-- **Write a client recipe for a platform with no v2 SDK.** Say "not yet" — a
+- **Write a client recipe for a platform with no v2 SDK.** Unity and Godot have
+  one (`get_doc` with `slug: "sdks"`). Unreal and Flutter do not: say "not yet". A
   plausible recipe for an engine with no SDK is worse than none, because
   somebody will try it.
 
@@ -156,9 +160,9 @@ to smooth over.
    the **rules**: a balanced economy, with its own event types and payouts.
 2. The typed writers bring the **identifiers**, one document per call, from
    phase 3's draft: `write_currency`, `write_stat`, `write_event_type`,
-   `write_leaderboard`, `write_item`, `write_listing`, `write_shop`.
-   `write_draft_document` only for a kind with no typed tool (`ads/placements/`
-   today). Where the blueprint and the draft both write a path,
+   `write_leaderboard`, `write_item`, `write_listing`, `write_shop`,
+   `write_ad_placement`, `write_game`. `write_draft_document` only for a kind
+   with no typed tool. Where the blueprint and the draft both write a path,
    `read_draft_document` first and keep the game's own key — the shipped client
    already hard-codes that string, and a rename here is a second migration.
 3. `lint_draft` until it reports nothing.
@@ -173,6 +177,8 @@ to smooth over.
 shape — or a written reason it differs, and the studio agreeing to it.
 
 ## Phase 5 — Rewrite the client, against `@magicweave/sdk`.
+
+For a Unity or Godot game, use that engine's SDK instead (`get_doc` with `slug: "sdks"`); the mapping below holds, with the engine's names.
 
 The host edits the code; the tools answer what each old call becomes.
 Per-source recipe pages (`get_doc("migrate/from-firebase")` and the other
@@ -206,10 +212,16 @@ Per-source recipe pages (`get_doc("migrate/from-firebase")` and the other
 
 **Stop:** the game builds, signs in against the development environment, and
 every write in it goes through one of the five paths above. **Never** invent a
-sixth. If the platform has no v2 SDK — Unity, Godot, Unreal today — stop here
+sixth. If the platform has no v2 SDK — Unreal and Flutter today; Unity and Godot have one, see the sdks page — stop here
 and say so; the documents from phase 4 are still correct and still useful.
 
 ## Phase 6 — Bring the players.
+
+**Read this first.** Imported players are stored under the `import` provider. A
+sign-in from the game does not reach them today, so a player who signs in gets a
+new, empty player, not their imported one. Prefer the **claim-on-first-sign-in**
+fallback below (`migrate/from-localstorage`, "claim on first sign-in"), and import
+only when the person accepts that, for example to keep the data for later.
 
 Export from the old store, then `import_players` **dry run first** — without
 `confirm`, which changes nothing — then for real with `confirm: true`. Rows are keyed by `provider_subject` — **the game's own player id**, not
@@ -253,8 +265,10 @@ explained and accepted.
 
 ## Phase 8 — Ship, and the gates after it.
 
-`publish_release` freezes the draft; `move_release` points the **development**
-environment at it. Then stop and write down, for the person who will do it:
+`publish_release` freezes the draft. The development environment serves the
+working draft live (`latest_draft`) and refuses `move_release`; to serve the
+release, `move_release` a `pinned_release` environment (make one with
+`create_environment` if there is none). Then stop and write down, for the person who will do it:
 
 1. Promote to testing, then production, one environment at a time, confirming
    each before the next — a person's click each time.

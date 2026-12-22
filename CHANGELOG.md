@@ -4,26 +4,36 @@ All notable changes to the Magicweave plugin are documented here. Versions follo
 [semantic versioning](https://semver.org); the version lives in
 `.claude-plugin/plugin.json`.
 
+## 2.2.0 — 2026-12-22
+
+- `liveops` skill added: ask Djinn why a live game's economy is off, test a fix on your players,
+  read the changed files, then apply it to development.
+- Skills re-synced from the Magicweave MCP server's skills: `build`, `migrate` and `start` now name the
+  Unity and Godot SDKs alongside TypeScript, can author gacha boxes (`write_box`), and link the
+  console at `https://mirage.magicweave.xyz`.
+- Release order: `build` calls `write_box` and reads the `sdks` and `sessions` docs pages, so
+  2.2.0 ships only after the prod MCP release that includes them.
+
 ## 2.1.0 — 2026-10-14
 
 - `start` skill added: turns a one-line game idea into a playable version first, then connects
-  Magicweave. Skills re-synced from mirage `packages/mcp/skills`; `build` now opens with the same
+  Magicweave. Skills re-synced from the Magicweave MCP server's skills; `build` now opens with the same
   play-first order.
 
 ## 2.0.0 — 2026-10-07
 
-- Skills re-synced from mirage `packages/mcp/skills`: `build` rewritten for V2; `edit` and
+- Skills re-synced from the Magicweave MCP server's skills: `build` rewritten for V2; `edit` and
   `migrate` added.
 - `deploy` skill added, with per-host references (Vercel, Cloudflare, GitHub Pages, AWS, Google Cloud) and scripts.
 - Release order: the `deploy` skill needs the `set_allowed_origins` MCP tool and the updated docs pages, so
-  2.0.0 ships only after the mirage MCP release that includes them.
+  2.0.0 ships only after the Magicweave MCP server release that includes them.
 - `maintain` removed (renamed `edit`).
 - `guardrails` and the three subagents (`magicweave-economy-architect`,
   `magicweave-definitions-author`, `magicweave-verifier`) removed; they taught v1 tools that no
   longer exist, and the V2 skills carry their own guards.
 - Validate workflow fixed: the second step now validates `.claude-plugin/plugin.json` instead
   of a `plugins/magicweave` path that no longer exists.
-- `RELEASING.md` points at mirage `packages/mcp` and adds the skills sync step.
+- `RELEASING.md` points at the Magicweave MCP server and adds the skills sync step.
 
 ## 1.0.1 — 2026-07-28
 

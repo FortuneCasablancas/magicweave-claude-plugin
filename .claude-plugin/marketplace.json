@@ -3,15 +3,14 @@
   "name": "magicweave",
   "owner": {
     "name": "Magicweave",
-    "email": "sahil@magicweave.xyz",
     "url": "https://www.magicweave.xyz"
   },
-  "description": "The Magicweave plugin for Claude Code — start, build, edit, and migrate game backends.",
+  "description": "The Magicweave plugin for Claude Code — start, build, edit, migrate and run live game backends.",
   "plugins": [
     {
       "name": "magicweave",
       "source": "./",
-      "description": "Start a playable game, then make it real: build, edit, and migrate Magicweave game backends from Claude Code.",
+      "description": "Start a playable game, then make it real: build, edit, migrate and run live Magicweave game backends from Claude Code.",
       "category": "gamedev",
       "keywords": ["games", "game-economy", "leaderboards", "streaks", "mcp", "gamedev"]
     }

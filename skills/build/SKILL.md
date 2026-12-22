@@ -30,6 +30,9 @@ tools:
   - write_item
   - write_listing
   - write_shop
+  - write_box
+  - write_ad_placement
+  - write_game
   - write_draft_document
   - lint_draft
   - simulate_economy
@@ -104,7 +107,7 @@ An organisation is created by a person in the console. There is no tool for it.
 Call `whoami`; if it comes back with no organisation, say this and wait:
 
 No organisation yet? Keep building the game. The console step is needed only to make
-it real: https://console.magicweave.xyz (one minute, then come back).
+it real: https://mirage.magicweave.xyz (one minute, then come back).
 
 - **Tools:** `whoami`. **Read first:** `auth/tiers-and-scopes`.
 - **Stop:** `whoami` names at least one organisation.
@@ -140,7 +143,7 @@ goes in a game.
 
 Write the `.env` block to `.env` once and `.env.example` without the secret. The
 names stay exactly `MW_BASE_URL`, `MW_CLIENT_ID`, `MW_CLIENT_SECRET`; a web game
-reads them as `VITE_MW_*` and a React Native game as `EXPO_PUBLIC_MW_*`. The client
+reads them as `VITE_MW_*`, a Next.js game as `NEXT_PUBLIC_MW_*`, and a React Native game as `EXPO_PUBLIC_MW_*`. Plain Node reads `MW_*` as they are. Unity and Godot take them in code or from the engine's own settings (see the sdks page). The client
 key is loaded from `.env` at build time. That result is the only copy; a lost one is
 replaced with `rotate_credential`. In `latest_draft` mode a draft write is live in
 that environment the moment you make it; in `pinned_release` nothing moves until
@@ -177,8 +180,7 @@ answer. Never start from a blank document tree.
 The recommender covers what Magicweave supports. If the person asks for a wheel
 or a box:
 
-No new wheels or boxes. Existing ones keep serving. The nearest things we do support
-are a streak, a daily sign-in rule, a pity draw and a shop.
+Build a wheel as a rule with a weighted draw (get_doc events). Gacha boxes are supported: write one with write_box (get_doc inventory).
 
 A children's game gets the same setup minus anything that pays out or sells:
 
@@ -196,10 +198,11 @@ mistake comes back as a field name rather than a YAML error.
   (`economy/items/`), `write_shop` and `write_listing` (`economy/shops/`),
   `write_stat` (`progression/stats/`), `write_leaderboard`
   (`progression/leaderboards/`), `write_event_type` (`rules/event-types/`),
-  `write_rule` (`rules/rules/`) — one document per call.
+  `write_rule` (`rules/rules/`), `write_box` (`economy/boxes/`),
+  `write_ad_placement` (`ads/placements/`), `write_game`
+  (`progression/games/`) — one document per call.
   `write_draft_document` is the escape hatch and nothing more: use it only for
-  a kind with no typed writer (an ad placement, a game manifest),
-  passing `path` and the whole `content`. **Read first:**
+  a kind with no typed writer, passing `path` and the whole `content`. **Read first:**
   `concepts/events-and-rules`.
 - **Stop:** every currency, stat, event type, rule, board, item and listing the
   game needs exists in the draft. `list_draft_documents` to confirm;
@@ -215,7 +218,10 @@ write replaces the whole document — no patch, no merge — so read it first.
 Now the plain numbers go. Find each one in the marked section of the game and
 replace it with the SDK, one at a time. After every change the game must still run
 and play: that is how you know which change broke it. Field names come from
-the types in `@magicweave/sdk`; never guess them.
+the types in `@magicweave/sdk`; never guess them. The code below is TypeScript. For a
+Unity or Godot game, read `get_doc` with `slug: "sdks"` first: the names differ and
+the rules file for the engine says which. Keep the player signed in and make every
+write safe to retry as `get_doc` with `slug: "sessions"` says.
 
 ```
 import { connect } from "@magicweave/sdk";
@@ -228,7 +234,8 @@ await mw.leaderboard(key, { limit })
 await mw.startSession(...) / mw.finishSession(id, outcome) / mw.abandonSession(id)
 await mw.shops() / mw.shopListings(shop) / mw.buy(shop, listing, purchaseId)
 await mw.items() / mw.consume(...) / mw.equip(...)
-await mw.streaks() / mw.charge(...) / mw.refund(entryId)
+await mw.streaks()
+await mw.charge(...) / mw.refund(entryId)  // entry costs, not streaks
 ```
 
 - There is no call that adds coins. The game reports an event; rules on the server pay.

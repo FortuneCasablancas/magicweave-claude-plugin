@@ -9,6 +9,8 @@ tools:
   - list_docs
 pages:
   - start
+  - sdks
+  - sessions
 ---
 
 # Start a game
@@ -55,9 +57,12 @@ Write one paragraph, before any code:
 - the loop: what the player does, what ends a round, why they go again;
 - the plain numbers the game shows: coins, score, best, stars, streak, whatever the
   idea calls for;
-- the engine. Web with Vite by default. React Native with Expo if they say phone or
-  app. Magicweave has an SDK for web games and React Native games. Nothing else today.
-  If they ask for anything else, say that, then offer to build the web version.
+- the engine. If they name one, build in it: Unity, Godot, or TypeScript. Otherwise web
+  with Vite by default, and React Native with Expo if they say phone or app. Magicweave
+  has an SDK for TypeScript (web, React Native and Node), Unity and Godot. Unreal and
+  Flutter: not yet, so say that and do not hand-write calls to the API from game code. Do not offer a web version to
+  someone who asked for Unity or Godot. Read `get_doc` with `slug: "sdks"` for install,
+  names and the rules file of the engine you pick.
 
 Then go straight on. The card is a statement of what you are about to build, not a
 sign-off step.
@@ -80,8 +85,8 @@ let best = 0;
 
 **Do not write a stand-in `mw` object, and do not write local rules, limits or
 rewards.** No daily cap, no "coins per run" table, no streak bonus, no price list.
-Every one of ten simulated agents that faked them got them wrong, and the wrong
-numbers then had to be found and pulled out of the game. A number the game shows is
+Agents that make these up get them wrong, and the wrong numbers then have to be
+found and pulled out of the game. A number the game shows is
 fine. A number the game decides is not.
 
 Does the person already have a game? Skip this phase and phase 3, and hand over to
@@ -101,7 +106,7 @@ saved across devices, a board other people can see, or real coins. Not before.
 When they ask, hand over to `skill_build` (Make it real).
 
 No organisation yet? Keep building the game. The console step is needed only to make
-it real: https://console.magicweave.xyz (one minute, then come back).
+it real: https://mirage.magicweave.xyz (one minute, then come back).
 
 If they ask what Magicweave would add, say it in a sentence and offer, without
 starting it: scores that survive a new device, a board, coins a rule on the server
