@@ -30,6 +30,7 @@ tools:
   - write_rule
   - write_ad_placement
   - write_game
+  - create_environment
   - read_draft_document
   - write_draft_document
   - lint_draft
